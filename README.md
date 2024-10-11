@@ -3,7 +3,10 @@
 
 Все команды ниже запускать из папки в которой лежит файл pyproject.toml.
 
-## Install requirements
+## Requirements
+Нужен poetry.
+
+## Setup
 ```
 poetry install
 ```
