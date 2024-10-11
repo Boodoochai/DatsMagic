@@ -2,10 +2,10 @@ from datsmagic.WorldData import WorldData
 import requests
 from datsmagic.Logger import Logger
 
-from DatsMagic.DatsMagic.datsmagic.Anomali import Anomali
-from DatsMagic.DatsMagic.datsmagic.Enemy import Enemy
-from DatsMagic.DatsMagic.datsmagic.Money import Money
-from DatsMagic.DatsMagic.datsmagic.Ship import Ship
+from datsmagic.Anomali import Anomali
+from datsmagic.Enemy import Enemy
+from datsmagic.Money import Money
+from datsmagic.Ship import Ship
 
 '''
 Будет делать запросы к серверу и обрабатывать ответы.
@@ -170,4 +170,4 @@ class ServerHandler:
     def request_outer(self, world_data):
         req_data = self.make_request_data(world_data)
         resp_data = self.request(req_data)
-        self.update_world_data(resp_data)
+        self.update_world_data(resp_data, world_data)
