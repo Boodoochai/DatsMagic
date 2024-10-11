@@ -1,4 +1,27 @@
+import math
+
+
 class Vec2:
-    def __init__(self) -> None:
-        self.x = 0
-        self.y = 0
+    def __init__(self, x=0.0, y=0.0) -> None:
+        self.x = x
+        self.y = y
+
+    def distance_to(self, other):
+        return math.sqrt((self.x - other.x) ** 2 + (self.y - other.y) ** 2)
+
+    def normalize(self):
+        magnitude = math.sqrt(self.x ** 2 + self.y ** 2)
+        if magnitude > 0:
+            self.x /= magnitude
+            self.y /= magnitude
+
+    def subtract(self, other):
+        self.x -= other.x
+        self.y -= other.y
+
+    def multiply(self, scalar):
+        self.x *= scalar
+        self.y *= scalar
+
+    def copy(self):
+        return Vec2(self.x, self.y)
