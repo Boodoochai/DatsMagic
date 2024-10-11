@@ -1,3 +1,4 @@
+from datsmagic import Tactics, Visual
 from datsmagic.Logger import Logger
 from datsmagic.WorldData import WorldData
 from datsmagic.Ship import Ship
@@ -10,7 +11,7 @@ from datsmagic.Ship import Ship
 class Engine:
     def __init__(self, server_handler_arg, logger) -> None:
         self.server_handler = server_handler_arg
-        self.logger : Logger= logger
+        self.logger: Logger = logger
         self.world_data = WorldData()
 
     def init_world_data(self):
@@ -26,8 +27,9 @@ class Engine:
             self.do_move()
 
     def move_ships(self):
-        pass
+        Tactics.apply_anomaly_gravity(self.world_data)
 
     def do_move(self):
         self.move_ships()
         self.server_handler.request_outer(self.world_data)
+        # Visual.draw(self.world_data)

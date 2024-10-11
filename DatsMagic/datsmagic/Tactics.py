@@ -1,5 +1,5 @@
-from DatsMagic.DatsMagic.datsmagic import WorldData, Ship
-from DatsMagic.DatsMagic.datsmagic.Vec2 import Vec2
+from datsmagic import WorldData, Ship
+from datsmagic.Vec2 import Vec2
 
 
 def slow_down_ships(world_data: WorldData, delta_time):
