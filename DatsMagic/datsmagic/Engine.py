@@ -14,7 +14,6 @@ class Engine:
     def init_world_data(self):
         for i in range(5):
             self.world_data.transports.append(Ship())
-            self.world_data.transports[-1].
 
     def start(self):
         self.init_world_data()

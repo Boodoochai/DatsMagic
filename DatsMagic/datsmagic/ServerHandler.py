@@ -1,3 +1,4 @@
+from datsmagic.WorldData import WorldData
 import requests
 from datsmagic.Logger import Logger
 
@@ -17,19 +18,30 @@ class ServerHandler:
 
     def request(self, request_data):
         self.logger.system.info("Doing player request.")
-        headers = {self.token_header_parametr_name: self.token}
+        head = {self.token_header_parametr_name: self.token}
         response = requests.post(url=self.server_url +
-                                 "play/magcarp/player/move", json=request_data, headers=headers)
+                                 "play/magcarp/player/move", json=request_data, headers=head)
         self.logger.system.info("Player request Done.")
 
         resp = dict(response.json())
         if response.status_code != 200:
-            self.logger.system.error(f"Response code {response.status_code}. Message: {resp['error']}" )
-        
+            self.logger.system.error(
+                f"Response code {response.status_code}. Message: {resp['error']}")
+
         return response
 
-    def make_request_data(self, world_data):
-        return dict()
+    def make_request_data(self, world_data: WorldData):
+        req_data = []
+        for i in range(len(world_data.transports)):
+            cur_ship = world_data.transports[i]
+            req_data.append(dict())
+            req_data[-1]['acceleration'] = {
+                'x': cur_ship.acceleration.x, 'y': cur_ship.acceleration.y}
+            req_data[-1]['activateShield'] = cur_ship.activate_shield
+            req_data[-1]['attack'] = {'x': cur_ship.to_atack.x,
+                                      'y': cur_ship.to_atack.y}
+            req_data[-1]['id'] = cur_ship.id
+        return req_data
 
     def update_world_data(self, resp_data: requests.Response):
         print(resp_data.status_code)
