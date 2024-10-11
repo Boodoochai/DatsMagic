@@ -16,6 +16,7 @@ import time
 class ServerHandler:
     server_url = "https://games.datsteam.dev/"
     test_server_url = "https://games-test.datsteam.dev/"
+    local_test_server_url = "http://127.0.0.1:8000/"
     token = "670379f994851670379f994853"
     token_header_parametr_name = "X-Auth-Token"
 
@@ -23,9 +24,10 @@ class ServerHandler:
         self.logger: Logger = logger
 
     def request(self, request_data):
+        server_url = self.local_test_server_url
         self.logger.system.info("Doing player request.")
         head = {self.token_header_parametr_name: self.token}
-        response = requests.post(url=self.test_server_url +
+        response = requests.get(url=server_url +
                                  "play/magcarp/player/move", json=request_data, headers=head)
         self.logger.system.info("Player request Done.")
 
