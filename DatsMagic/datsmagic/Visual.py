@@ -34,7 +34,7 @@ class Visualizer:
         color_wanted_enemy = (255, 255, 0)
         color_transports = (0, 255, 255)
 
-        self.screen.fill((0, 0, 0))
+        self.screen.fill(background_color)
 
         colors = [WHITE, BLUE, RED, GREEN, WHITE, BLUE, RED, GREEN]
 
