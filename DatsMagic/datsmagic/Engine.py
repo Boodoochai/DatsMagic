@@ -15,8 +15,6 @@ class Engine:
 
     def init_world_data(self):
         self.server_handler.request_outer(self.world_data)
-        for i in range(5):
-            self.world_data.transports.append(Ship())
 
     def start(self):
         self.logger.system.info("Initalizing world data.")
@@ -25,14 +23,11 @@ class Engine:
         while True:
             move_num += 1
             self.logger.system.info(f"Starting move number {move_num}.")
-            self.run()
+            self.do_move()
 
     def move_ships(self):
         pass
 
-    def update_world_info(self):
-        pass
-
-    def run(self):
+    def do_move(self):
         self.move_ships()
         self.server_handler.request_outer(self.world_data)
