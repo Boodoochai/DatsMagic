@@ -1,15 +1,47 @@
 from datsmagic.WorldData import WorldData
 import pygame
+from datsmagic.Vec2 import Vec2
 
 
-def draw(wdata: WorldData, sc, sc_size):
+def translate_coordinates(coords: Vec2, sc_size: Vec2, map_size: Vec2) -> Vec2:
+    return coords
+
+
+def draw_elipse(p1: Vec2, p2: Vec2, sc, color):
+    pygame.draw.ellipse(sc, color, (p1.x, p1.y, p2.x, p2.y))
+
+
+def draw(wdata: WorldData, sc, sc_size: Vec2):
 
     to_del = []
-    
+
+    WHITE = (255, 255, 255)
+    BLUE = (0, 0, 255)
+    RED = (255, 0, 0)
+    GREEN = (0, 255, 0)
+
+    colors = [WHITE, BLUE, RED, GREEN, WHITE, BLUE, RED, GREEN]
 
     for i in wdata.anomalies:
-        pygame.draw.ellipse(sc, (255, 255, 255), (i.position.x - i.effective_radius, i.position.y - i.effective_radius,
-                            i.position.x + i.effective_radius, i.position.y + i.effective_radius))
+        p1 = Vec2(i.position.x - i.effective_radius,
+                  i.position.y - i.effective_radius)
+        p2 = Vec2(i.position.x + i.effective_radius,
+                  i.position.y + i.effective_radius)
+        draw_elipse(p1, p2, sc, colors[0])
+
+        p1 = Vec2(i.position.x - i.radius, i.position.y - i.radius)
+        p2 = Vec2(i.position.x + i.radius, i.position.y + i.radius)
+        draw_elipse(p1, p2, sc, colors[1])
+
+    for i in wdata.bounties:
+        p1 = Vec2(i.x - i.radius, i.y - i.radius)
+        p2 = Vec2(i.x + i.radius, i.y + i.radius)
+        draw_elipse(p1, p2, sc, colors[2])
+
+    for i in wdata.enemies:
+        p1 = Vec2(i.position.x - 5, i.position.y - 5)
+        p2 = Vec2(i.position.x + 5, i.position.y + 5)
+        draw_elipse(p1, p2, sc, colors[3])
 
     # for i in wdata.anomalies:
     #     to_del.append(can.create_oval(i.position.x - i.effective_radius, i.position.y - i.effective_radius,

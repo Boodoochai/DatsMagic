@@ -3,6 +3,7 @@ from datsmagic.Logger import Logger
 from datsmagic.WorldData import WorldData
 from datsmagic.Ship import Ship
 import pygame
+from datsmagic.Vec2 import Vec2
 
 '''
 Управляет всем приложением.
@@ -22,8 +23,8 @@ class Engine:
         self.logger.system.info("Initalizing world data.")
         self.init_world_data()
         move_num = 0
-        self.screen_size = (1300, 1300)
-        self.sc = pygame.display.set_mode(self.screen_size)
+        self.screen_size = Vec2(1300, 1300)
+        self.sc = pygame.display.set_mode((self.screen_size.x, self.screen_size.y))
 
         while True:
             move_num += 1
