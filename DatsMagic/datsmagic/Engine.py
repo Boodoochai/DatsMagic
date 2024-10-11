@@ -2,6 +2,7 @@ from datsmagic import Tactics, Visual
 from datsmagic.Logger import Logger
 from datsmagic.WorldData import WorldData
 from datsmagic.Ship import Ship
+import pygame
 
 '''
 Управляет всем приложением.
@@ -21,10 +22,13 @@ class Engine:
         self.logger.system.info("Initalizing world data.")
         self.init_world_data()
         move_num = 0
+        self.sc = pygame.display.set_mode((2000, 2000))
+
         while True:
             move_num += 1
             self.logger.system.info(f"Starting move number {move_num}.")
             self.do_move()
+            pygame.display.update()
 
     def move_ships(self):
         Tactics.update_ship_acceleration_to_nearest_bounty(self.world_data)
@@ -32,4 +36,4 @@ class Engine:
     def do_move(self):
         self.move_ships()
         self.server_handler.request_outer(self.world_data)
-        # Visual.draw(self.world_data)
+        Visual.draw(self.world_data, self.sc)
