@@ -1,5 +1,5 @@
 from datsmagic.WorldData import WorldData
-from tkinter import *
+# from tkinter import *
 
 def draw(wdata : WorldData):
     root = Tk()
