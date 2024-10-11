@@ -5,6 +5,7 @@
 
 ## Requirements
 Нужен poetry.
+Чтобы установить poetry можно использовать: ``` pip install poetry ```
 
 ## Setup
 ```
