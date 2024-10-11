@@ -29,12 +29,16 @@ def main():
 
     system_logger.info("Server handler initialized.")
 
-    engine = Engine()
+    engine = Engine(server_handler)
 
     system_logger.info("Engine initialized.")
     system_logger.info("Staring engine.")
-    
+
     engine.start()
+    
+    system_logger.info("Engine stopped.")
+    system_logger.info("Program finished.")
+
 
 if __name__ == "__main__":
     main()
