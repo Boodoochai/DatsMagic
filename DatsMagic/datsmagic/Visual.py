@@ -2,14 +2,13 @@ from datsmagic.WorldData import WorldData
 import pygame
 
 
-def draw(wdata: WorldData, can):
+def draw(wdata: WorldData, sc, sc_size):
 
     to_del = []
-
-    # pygame.draw.ellipse(can, (255, 255, 255), (100, 100, 200, 200))
+    
 
     for i in wdata.anomalies:
-        pygame.draw.ellipse(can, (255, 255, 255), (i.position.x - i.effective_radius, i.position.y - i.effective_radius,
+        pygame.draw.ellipse(sc, (255, 255, 255), (i.position.x - i.effective_radius, i.position.y - i.effective_radius,
                             i.position.x + i.effective_radius, i.position.y + i.effective_radius))
 
     # for i in wdata.anomalies:

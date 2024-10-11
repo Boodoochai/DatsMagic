@@ -22,7 +22,8 @@ class Engine:
         self.logger.system.info("Initalizing world data.")
         self.init_world_data()
         move_num = 0
-        self.sc = pygame.display.set_mode((2000, 2000))
+        self.screen_size = (1300, 1300)
+        self.sc = pygame.display.set_mode(self.screen_size)
 
         while True:
             move_num += 1
@@ -36,4 +37,4 @@ class Engine:
     def do_move(self):
         self.move_ships()
         self.server_handler.request_outer(self.world_data)
-        Visual.draw(self.world_data, self.sc)
+        Visual.draw(self.world_data, self.sc, self.screen_size)
