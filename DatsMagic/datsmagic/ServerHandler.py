@@ -1,4 +1,5 @@
 import requests
+from datsmagic.Logger import Logger
 
 '''
 Будет делать запросы к серверу и обрабатывать ответы.
@@ -12,7 +13,7 @@ class ServerHandler:
     token_header_parametr_name = "X-Auth-Token"
 
     def __init__(self, logger) -> None:
-        self.logger = logger
+        self.logger: Logger = logger
 
     def request(self, request_data):
         self.logger.system.info("Doing player request.")
@@ -20,12 +21,18 @@ class ServerHandler:
         response = requests.post(url=self.server_url +
                                  "play/magcarp/player/move", json=request_data, headers=headers)
         self.logger.system.info("Player request Done.")
+
+        resp = dict(response.json())
+        if response.status_code != 200:
+            self.logger.system.error(f"Response code {response.status_code}. Message: {resp['error']}" )
+        
         return response
 
     def make_request_data(self, world_data):
-        pass
+        return dict()
 
-    def update_world_data(self, resp_data):
+    def update_world_data(self, resp_data: requests.Response):
+        print(resp_data.status_code)
         pass
 
     def request_outer(self, world_data):
