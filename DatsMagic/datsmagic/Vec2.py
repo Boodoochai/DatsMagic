@@ -26,8 +26,14 @@ class Vec2:
     def dot(self, other):
         return self.x * other.x + self.y * other.y
 
+    def cross(self, other):
+        return self.x * other.y - self.y * other.x
+
     def sum(self, other):
         return Vec2(self.x + other.x, self.y + other.y)
+
+    def magnitude(self):
+        return math.sqrt(self.x ** 2 + self.y ** 2)
 
     def multiply(self, scalar):
         self.x *= scalar
