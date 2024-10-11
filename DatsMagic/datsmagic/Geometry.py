@@ -1,3 +1,5 @@
+import math
+
 from DatsMagic.DatsMagic.datsmagic.Vec2 import Vec2
 
 
@@ -15,3 +17,53 @@ def point_to_segment_distance(point: Vec2, segment_start: Vec2, segment_end: Vec
 
     # Возвращаем расстояние от исходной точки до проекции
     return distance
+
+def find_tangents(o: Vec2, r: float, o2: Vec2) -> list[Vec2]:
+    # Разность o и o2
+    o_sub_o2 = o.diff(o2)
+
+    # Расстояние между центрами окружностей
+    d = o.distance_to(o2)
+
+    answer = []
+
+    if abs(d - r) < 1e-8:
+        # Если точка лежит на окружности
+        answer.append(o2)
+    elif d < r:
+        # Если точка внутри окружности, касательных нет
+        pass
+    else:
+        # Ищем касательные
+        r2 = math.sqrt(d ** 2 - r ** 2)
+
+        # Вычисляем точку на линии между o и o2, на которой будут касательные
+        k = (r ** 2 - r2 ** 2 - d ** 2) / (-2 * d)
+
+        os = o_sub_o2.mul(k / d).sum(o2)
+
+        # Вектор нормали к линии o-o2
+        napr = Vec2(-o_sub_o2.y, o_sub_o2.x)
+
+        # Решаем квадратное уравнение для нахождения касательных
+        a = napr.dot(napr)
+        b = 2 * napr.dot(os.diff(o))
+        c = os.diff(o).dot(os.diff(o)) - r ** 2
+
+        discriminant = b ** 2 - 4 * a * c
+
+        if discriminant < 0:
+            # Нет действительных решений (не должно произойти)
+            return
+
+        # Два корня квадратного уравнения
+        t1 = (-b + math.sqrt(discriminant)) / (2 * a)
+        t2 = (-b - math.sqrt(discriminant)) / (2 * a)
+
+        # Две точки касания
+        ans1 = os.sum(napr.mul(t1))
+        ans2 = os.sum(napr.mul(t2))
+
+        answer.append(ans1)
+        answer.append(ans2)
+    return answer

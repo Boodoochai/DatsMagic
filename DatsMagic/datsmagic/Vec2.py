@@ -6,6 +6,9 @@ class Vec2:
         self.x = x
         self.y = y
 
+    def copy(self):
+        return Vec2(self.x, self.y)
+
     def distance_to(self, other):
         return math.sqrt((self.x - other.x) ** 2 + (self.y - other.y) ** 2)
 
@@ -32,6 +35,12 @@ class Vec2:
     def sum(self, other):
         return Vec2(self.x + other.x, self.y + other.y)
 
+    def diff(self, other):
+        return Vec2(self.x - other.x, self.y - other.y)
+
+    def mul(self, scalar):
+        return Vec2(self.x * scalar, self.y * scalar)
+
     def magnitude(self):
         return math.sqrt(self.x ** 2 + self.y ** 2)
 
@@ -39,5 +48,5 @@ class Vec2:
         self.x *= scalar
         self.y *= scalar
 
-    def copy(self):
-        return Vec2(self.x, self.y)
+    def __repr__(self):
+        return f"({self.x:.7f}, {self.y:.7f})"

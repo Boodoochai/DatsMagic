@@ -52,3 +52,4 @@ def apply_anomaly_gravity_for_ship(world_data: WorldData, ship: Ship, braking_ma
 def apply_anomaly_gravity(world_data: WorldData, braking_margin=10.0):
     for ship in world_data.transports:
         apply_anomaly_gravity_for_ship(world_data, ship, braking_margin)
+
