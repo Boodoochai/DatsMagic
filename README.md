@@ -1,6 +1,13 @@
 # DatsMagic
 Репозиторий для геймтона DatsMagic: https://datsteam.dev/datsmagic?utm_source=devteamgames.
 
+Все команды ниже запускать из папки в которой лежит файл pyproject.toml.
+
+## Install requirements
+```
+poetry install
+```
+
 ## Run project
 ```
 poetry run python -m datsmagic.main
