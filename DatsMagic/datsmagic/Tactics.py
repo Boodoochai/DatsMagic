@@ -53,3 +53,28 @@ def apply_anomaly_gravity(world_data: WorldData, braking_margin=10.0):
     for ship in world_data.transports:
         apply_anomaly_gravity_for_ship(world_data, ship, braking_margin)
 
+
+def update_ship_acceleration_to_nearest_bounty(world_data: WorldData):
+    for ship in world_data.transports:
+        if not world_data.bounties:  # Если нет монеток, корабли не ускоряются
+            continue
+
+        # Найдем ближайшую монетку
+        closest_bounty = None
+        closest_distance = float('inf')
+        for bounty in world_data.bounties:
+            # Создаем вектор от корабля к монетке
+            bounty_position = Vec2(bounty.x, bounty.y)
+            distance = ship.position.distance_to(bounty_position)
+
+            if distance < closest_distance:
+                closest_distance = distance
+                closest_bounty = bounty_position
+
+        if closest_bounty:
+            # Рассчитываем направление ускорения
+            direction = closest_bounty.diff(ship.position)
+            direction.normalize()
+
+            # Устанавливаем новое ускорение корабля в направлении монеты
+            ship.self_acceleration = direction.mul(world_data.max_accel)
