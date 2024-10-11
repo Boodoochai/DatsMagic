@@ -35,7 +35,6 @@ def main():
     system_logger.info("Staring engine.")
 
     engine.start()
-    
     system_logger.info("Engine stopped.")
     system_logger.info("Program finished.")
 
