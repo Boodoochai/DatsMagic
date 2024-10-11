@@ -21,3 +21,14 @@ class ServerHandler:
                                  "play/magcarp/player/move", json=request_data, headers=headers)
         self.logger.system.info("Player request Done.")
         return response
+
+    def make_request_data(self, world_data):
+        pass
+
+    def update_world_data(self, resp_data):
+        pass
+
+    def request_outer(self, world_data):
+        req_data = self.make_request_data(world_data)
+        resp_data = self.request(req_data)
+        self.update_world_data(resp_data)
