@@ -19,6 +19,13 @@ class Vec2:
         self.x -= other.x
         self.y -= other.y
 
+    def add(self, other):
+        self.x += other.x
+        self.y += other.y
+
+    def sum(self, other):
+        return Vec2(self.x + other.x, self.y + other.y)
+
     def multiply(self, scalar):
         self.x *= scalar
         self.y *= scalar
