@@ -28,7 +28,7 @@ class ServerHandler:
             self.logger.system.error(
                 f"Response code {response.status_code}. Message: {resp['error']}\nRequest data: {request_data}")
 
-        return response
+        return resp
 
     def make_request_data(self, world_data: WorldData):
         req_data = {"transports" : []}
@@ -43,8 +43,10 @@ class ServerHandler:
             req_data['transports'][-1]['id'] = cur_ship.id
         return req_data
 
-    def update_world_data(self, resp_data: requests.Response):
-        print(resp_data.status_code)
+    def update_world_data(self, resp_data: dict, world_data: WorldData):
+        world_data.attack_cooldown_ms = resp_data['attackCooldownMs']
+        world_data.attack_damage = resp_data['attackDamage']
+        # TODO
         pass
 
     def request_outer(self, world_data):
