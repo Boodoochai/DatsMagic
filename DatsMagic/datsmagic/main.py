@@ -1,42 +1,28 @@
 import logging
 from datsmagic.Engine import Engine
 from datsmagic.ServerHandler import ServerHandler
-
-system_logger = logging.getLogger("system")
-game_logger = logging.getLogger("game")
-
-
-def setup_loggers():
-    logging.basicConfig(level=logging.INFO)
-
-    py_formatter = logging.Formatter("%(asctime)s %(levelname)s %(message)s")
-
-    system_handler = logging.FileHandler("system.log", mode='w')
-    system_handler.setFormatter(py_formatter)
-    system_logger.addHandler(system_handler)
-
-    game_handler = logging.FileHandler("game.log", mode="w")
-    game_handler.setFormatter(py_formatter)
-    game_logger.addHandler(game_handler)
+from datsmagic.Logger import Logger
 
 
 def main():
     print("App started.")
-    setup_loggers()
-    system_logger.info("App started.")
 
-    server_handler = ServerHandler()
+    logger = Logger()
 
-    system_logger.info("Server handler initialized.")
+    logger.system.info("App started.")
 
-    engine = Engine(server_handler)
+    server_handler = ServerHandler(logger)
 
-    system_logger.info("Engine initialized.")
-    system_logger.info("Staring engine.")
+    logger.system.info("Server handler initialized.")
+
+    engine = Engine(server_handler, logger)
+
+    logger.system.info("Engine initialized.")
+    logger.system.info("Staring engine.")
 
     engine.start()
-    system_logger.info("Engine stopped.")
-    system_logger.info("Program finished.")
+    logger.system.info("Engine stopped.")
+    logger.system.info("Program finished.")
 
 
 if __name__ == "__main__":
