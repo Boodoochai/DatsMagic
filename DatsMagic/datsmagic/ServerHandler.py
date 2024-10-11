@@ -6,6 +6,7 @@ from datsmagic.Anomali import Anomali
 from datsmagic.Enemy import Enemy
 from datsmagic.Money import Money
 from datsmagic.Ship import Ship
+import time
 
 '''
 Будет делать запросы к серверу и обрабатывать ответы.
@@ -25,7 +26,7 @@ class ServerHandler:
         self.logger.system.info("Doing player request.")
         head = {self.token_header_parametr_name: self.token}
         response = requests.post(url=self.test_server_url +
-                                     "play/magcarp/player/move", json=request_data, headers=head)
+                                 "play/magcarp/player/move", json=request_data, headers=head)
         self.logger.system.info("Player request Done.")
 
         resp = dict(response.json())
@@ -72,7 +73,8 @@ class ServerHandler:
         # Обновление данных атаки
         world_data.attack_cooldown_ms = resp_data.get('attackCooldownMs', 0)
         world_data.attack_damage = resp_data.get('attackDamage', 0)
-        world_data.attack_explosion_radius = resp_data.get('attackExplosionRadius', 0)
+        world_data.attack_explosion_radius = resp_data.get(
+            'attackExplosionRadius', 0)
         world_data.attack_range = resp_data.get('attackRange', 0)
 
         # Обновление списка наград (bounties)
@@ -124,16 +126,20 @@ class ServerHandler:
         for transport_resp in resp_data.get('transports', []):
             ship = Ship()
 
-            ship.anomaly_acceleration.x = transport_resp.get('anomalyAcceleration', {}).get('x', 0)
-            ship.anomaly_acceleration.y = transport_resp.get('anomalyAcceleration', {}).get('y', 0)
+            ship.anomaly_acceleration.x = transport_resp.get(
+                'anomalyAcceleration', {}).get('x', 0)
+            ship.anomaly_acceleration.y = transport_resp.get(
+                'anomalyAcceleration', {}).get('y', 0)
 
             ship.atack_cooldown_ms = transport_resp.get('attackCooldownMs', 0)
             ship.death_count = transport_resp.get('deathCount', 0)
             ship.health = transport_resp.get('health', 0)
             ship.id = transport_resp.get('id', "")
 
-            ship.self_acceleration.x = transport_resp.get('selfAcceleration', {}).get('x', 0)
-            ship.self_acceleration.y = transport_resp.get('selfAcceleration', {}).get('y', 0)
+            ship.self_acceleration.x = transport_resp.get(
+                'selfAcceleration', {}).get('x', 0)
+            ship.self_acceleration.y = transport_resp.get(
+                'selfAcceleration', {}).get('y', 0)
 
             ship.shield_cooldown_ms = transport_resp.get('shieldCooldownMs', 0)
             ship.shield_left_ms = transport_resp.get('shieldLeftMs', 0)
@@ -148,7 +154,8 @@ class ServerHandler:
 
             world_data.transports.append(ship)
 
-        world_data.wanted_list.clear()  # Очищаем текущий список wanted_list перед обновлением
+        # Очищаем текущий список wanted_list перед обновлением
+        world_data.wanted_list.clear()
         for enemy_resp in resp_data.get('wantedList', []):
             enemy = Enemy()
 
@@ -168,6 +175,23 @@ class ServerHandler:
             world_data.wanted_list.append(enemy)
 
     def request_outer(self, world_data):
+        self.logger.main_timeline.info(f"Start forming request data.")
+        start_time = int(round(time.time() * 1000))
         req_data = self.make_request_data(world_data)
+        end_time = int(round(time.time() * 1000))
+        self.logger.main_timeline.info(
+            f"End forming request data. Time spend: {end_time - start_time}ms.")
+
+        self.logger.main_timeline.info(f"Start making request.")
+        start_time = int(round(time.time() * 1000))
         resp_data = self.request(req_data)
+        end_time = int(round(time.time() * 1000))
+        self.logger.main_timeline.info(
+            f"End making request. Time spend: {end_time - start_time}ms.")
+
+        self.logger.main_timeline.info(f"Start updating world data.")
+        start_time = int(round(time.time() * 1000))
         self.update_world_data(resp_data, world_data)
+        end_time = int(round(time.time() * 1000))
+        self.logger.main_timeline.info(
+            f"End updating world data. Time spend: {end_time - start_time}ms.")
