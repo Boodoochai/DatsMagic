@@ -26,7 +26,7 @@ class ServerHandler:
         resp = dict(response.json())
         if response.status_code != 200:
             self.logger.system.error(
-                f"Response code {response.status_code}. Message: {resp['error']}")
+                f"Response code {response.status_code}. Message: {resp['error']}\nRequest data: {request_data}")
 
         return response
 
@@ -38,8 +38,8 @@ class ServerHandler:
             req_data['transports'][-1]['acceleration'] = {
                 'x': cur_ship.acceleration.x, 'y': cur_ship.acceleration.y}
             req_data['transports'][-1]['activateShield'] = cur_ship.activate_shield
-            req_data['transports'][-1]['attack'] = {'x': cur_ship.to_atack.x,
-                                      'y': cur_ship.to_atack.y}
+            req_data['transports'][-1]['attack'] = {'x': int(cur_ship.to_atack.x),
+                                      'y': int(cur_ship.to_atack.y)}
             req_data['transports'][-1]['id'] = cur_ship.id
         return req_data
 
