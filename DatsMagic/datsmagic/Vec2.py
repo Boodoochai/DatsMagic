@@ -23,6 +23,9 @@ class Vec2:
         self.x += other.x
         self.y += other.y
 
+    def dot(self, other):
+        return self.x * other.x + self.y * other.y
+
     def sum(self, other):
         return Vec2(self.x + other.x, self.y + other.y)
 

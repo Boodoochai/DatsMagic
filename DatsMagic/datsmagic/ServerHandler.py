@@ -19,7 +19,7 @@ class ServerHandler:
     def request(self, request_data):
         self.logger.system.info("Doing player request.")
         head = {self.token_header_parametr_name: self.token}
-        response = requests.post(url=self.server_url +
+        response = requests.post(url=self.test_server_url +
                                  "play/magcarp/player/move", json=request_data, headers=head)
         self.logger.system.info("Player request Done.")
 
@@ -31,16 +31,16 @@ class ServerHandler:
         return response
 
     def make_request_data(self, world_data: WorldData):
-        req_data = []
+        req_data = {"transports" : []}
         for i in range(len(world_data.transports)):
             cur_ship = world_data.transports[i]
-            req_data.append(dict())
-            req_data[-1]['acceleration'] = {
+            req_data['transports'].append(dict())
+            req_data['transports'][-1]['acceleration'] = {
                 'x': cur_ship.acceleration.x, 'y': cur_ship.acceleration.y}
-            req_data[-1]['activateShield'] = cur_ship.activate_shield
-            req_data[-1]['attack'] = {'x': cur_ship.to_atack.x,
+            req_data['transports'][-1]['activateShield'] = cur_ship.activate_shield
+            req_data['transports'][-1]['attack'] = {'x': cur_ship.to_atack.x,
                                       'y': cur_ship.to_atack.y}
-            req_data[-1]['id'] = cur_ship.id
+            req_data['transports'][-1]['id'] = cur_ship.id
         return req_data
 
     def update_world_data(self, resp_data: requests.Response):
