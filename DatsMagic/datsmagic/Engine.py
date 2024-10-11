@@ -1,5 +1,5 @@
 from datsmagic.WorldData import WorldData
-
+from datsmagic.Ship import Ship
 '''
 Управляет всем приложением.
 '''
@@ -11,8 +11,10 @@ class Engine:
         self.logger = logger
         self.world_data = WorldData()
 
-    def init_world_data():
-        pass
+    def init_world_data(self):
+        for i in range(5):
+            self.world_data.transports.append(Ship())
+            self.world_data.transports[-1].
 
     def start(self):
         self.init_world_data()
@@ -30,4 +32,4 @@ class Engine:
 
     def run(self):
         self.move_ships()
-        self.server_handler.request(self.world_data)
+        self.server_handler.request_outer(self.world_data)
