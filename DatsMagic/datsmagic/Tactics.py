@@ -1,7 +1,7 @@
 from datsmagic import WorldData, Ship
 from datsmagic.Vec2 import Vec2
 
-from DatsMagic.DatsMagic.datsmagic.Geometry import point_to_segment_distance
+from datsmagic.Geometry import point_to_segment_distance
 
 
 def slow_down_ships(world_data: WorldData, delta_time):

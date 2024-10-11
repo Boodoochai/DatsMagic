@@ -1,6 +1,6 @@
 import math
 
-from DatsMagic.DatsMagic.datsmagic.Vec2 import Vec2
+from datsmagic.Vec2 import Vec2
 
 
 def point_to_segment_distance(point: Vec2, segment_start: Vec2, segment_end: Vec2) -> float:
