@@ -27,7 +27,7 @@ class Engine:
             self.do_move()
 
     def move_ships(self):
-        Tactics.apply_anomaly_gravity(self.world_data)
+        Tactics.update_ship_acceleration_to_nearest_bounty(self.world_data)
 
     def do_move(self):
         self.move_ships()
