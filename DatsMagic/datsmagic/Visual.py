@@ -21,12 +21,15 @@ def draw(wdata: WorldData, sc, sc_size: Vec2):
     RED = (255, 0, 0)
     GREEN = (0, 255, 0)
 
+    background_color = (0, 0, 0)
     color_anomalies_outer = (255, 255, 255)
     color_anomalies_inner = BLUE
     color_money = GREEN
     color_enemies = RED
     color_wanted_enemy = (255, 255, 0)
     color_transports = (0, 255, 255)
+
+    sc.fill((0, 0, 0))
 
     colors = [WHITE, BLUE, RED, GREEN, WHITE, BLUE, RED, GREEN]
 

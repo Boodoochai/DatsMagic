@@ -31,7 +31,6 @@ class Engine:
             self.logger.system.info(f"Starting move number {move_num}.")
             self.do_move()
             pygame.display.update()
-            self.sc.fill((0, 0, 0))
 
     def move_ships(self):
         Tactics.update_ship_acceleration_to_nearest_bounty(self.world_data)
