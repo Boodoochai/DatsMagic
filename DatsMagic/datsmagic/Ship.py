@@ -1,4 +1,4 @@
-from Vec2 import Vec2
+from datsmagic.Vec2 import Vec2
 
 class Ship:
     def __init__(self) -> None:
