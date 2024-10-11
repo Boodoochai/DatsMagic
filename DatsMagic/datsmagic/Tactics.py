@@ -1,6 +1,8 @@
 from datsmagic import WorldData, Ship
 from datsmagic.Vec2 import Vec2
 
+from DatsMagic.DatsMagic.datsmagic.Geometry import point_to_segment_distance
+
 
 def slow_down_ships(world_data: WorldData, delta_time):
     for ship in world_data.transports:
@@ -68,6 +70,16 @@ def update_ship_acceleration_to_nearest_bounty(world_data: WorldData):
             distance = ship.position.distance_to(bounty_position)
 
             if distance < closest_distance:
+                intersects_anomaly = False
+                for anomaly in world_data.anomalies:
+                    # Вычисляем расстояние от монетки к отрезку (корабль к монетке)
+                    if point_to_segment_distance(bounty_position, ship.position, anomaly.position) < anomaly.radius:
+                        intersects_anomaly = True
+                        break
+
+                if intersects_anomaly:
+                    continue
+
                 closest_distance = distance
                 closest_bounty = bounty_position
 
