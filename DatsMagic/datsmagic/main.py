@@ -1,4 +1,3 @@
-import logging
 from datsmagic.Engine import Engine
 from datsmagic.ServerHandler import ServerHandler
 from datsmagic.Logger import Logger

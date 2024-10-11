@@ -3,68 +3,75 @@ import pygame
 from datsmagic.Vec2 import Vec2
 
 
-def translate_coordinates(coords: Vec2, sc_size: Vec2, map_size: Vec2) -> Vec2:
-    return Vec2(coords.x / map_size.x * sc_size.x, coords.y / map_size.y * sc_size.y)
+class Visualizer:
+    def __init__(self, world_data: WorldData) -> None:
+        self.screen_size = Vec2(1300, 1300)
+        self.screen = pygame.display.set_mode(
+            (self.screen_size.x, self.screen_size.y))
+        self.world_data = world_data
 
+    def translate_coordinates(self, coords: Vec2,) -> Vec2:
+        return Vec2(coords.x / self.world_data.map_size.x * self.screen_size.x, coords.y / self.world_data.map_size.y * self.screen_size.y)
 
-def draw_elipse(p1: Vec2, p2: Vec2, sc, color, sc_size, map_size):
-    p1.x = translate_coordinates(p1.x, sc_size, map_size)
-    p1.y = translate_coordinates(p1.y, sc_size, map_size)
-    p2.x = translate_coordinates(p2.x, sc_size, map_size)
-    p2.y = translate_coordinates(p2.y, sc_size, map_size)
-    pygame.draw.ellipse(sc, color, (p1.x, p1.y, p2.x, p2.y))
+    def draw_elipse(self, p1: Vec2, p2: Vec2, color):
+        p1.x = self.translate_coordinates(p1.x, self.world_data.map_size)
+        p1.y = self.translate_coordinates(p1.y, self.world_data.map_size)
+        p2.x = self.translate_coordinates(p2.x, self.world_data.map_size)
+        p2.y = self.translate_coordinates(p2.y, self.world_data.map_size)
+        pygame.draw.ellipse(self.screen, color, (p1.x, p1.y, p2.x, p2.y))
 
+    def draw(self):
+        WHITE = (255, 255, 255)
+        BLUE = (0, 0, 255)
+        RED = (255, 0, 0)
+        GREEN = (0, 255, 0)
 
-def draw(wdata: WorldData, sc, sc_size: Vec2):
-    WHITE = (255, 255, 255)
-    BLUE = (0, 0, 255)
-    RED = (255, 0, 0)
-    GREEN = (0, 255, 0)
+        background_color = (0, 0, 0)
+        color_anomalies_outer = (255, 255, 255)
+        color_anomalies_inner = BLUE
+        color_money = GREEN
+        color_enemies = RED
+        color_wanted_enemy = (255, 255, 0)
+        color_transports = (0, 255, 255)
 
-    background_color = (0, 0, 0)
-    color_anomalies_outer = (255, 255, 255)
-    color_anomalies_inner = BLUE
-    color_money = GREEN
-    color_enemies = RED
-    color_wanted_enemy = (255, 255, 0)
-    color_transports = (0, 255, 255)
+        self.screen.fill((0, 0, 0))
 
-    sc.fill((0, 0, 0))
+        colors = [WHITE, BLUE, RED, GREEN, WHITE, BLUE, RED, GREEN]
 
-    colors = [WHITE, BLUE, RED, GREEN, WHITE, BLUE, RED, GREEN]
+        for i in self.world_data.anomalies:
+            p1 = Vec2(i.position.x - i.effective_radius,
+                      i.position.y - i.effective_radius)
+            p2 = Vec2(i.position.x + i.effective_radius,
+                      i.position.y + i.effective_radius)
+            self.draw_elipse(p1, p2, color_anomalies_inner)
 
-    for i in wdata.anomalies:
-        p1 = Vec2(i.position.x - i.effective_radius,
-                  i.position.y - i.effective_radius)
-        p2 = Vec2(i.position.x + i.effective_radius,
-                  i.position.y + i.effective_radius)
-        draw_elipse(p1, p2, sc, color_anomalies_inner, sc_size, wdata.map_size)
+            p1 = Vec2(i.position.x - i.radius, i.position.y - i.radius)
+            p2 = Vec2(i.position.x + i.radius, i.position.y + i.radius)
+            self.draw_elipse(p1, p2, color_anomalies_outer)
 
-        p1 = Vec2(i.position.x - i.radius, i.position.y - i.radius)
-        p2 = Vec2(i.position.x + i.radius, i.position.y + i.radius)
-        draw_elipse(p1, p2, sc, color_anomalies_outer, sc_size, wdata.map_size)
+        for i in self.world_data.bounties:
+            p1 = Vec2(i.x - i.radius, i.y - i.radius)
+            p2 = Vec2(i.x + i.radius, i.y + i.radius)
+            self.draw_elipse(p1, p2, color_money)
 
-    for i in wdata.bounties:
-        p1 = Vec2(i.x - i.radius, i.y - i.radius)
-        p2 = Vec2(i.x + i.radius, i.y + i.radius)
-        draw_elipse(p1, p2, sc, color_money, sc_size, wdata.map_size)
+        for i in self.world_data.enemies:
+            p1 = Vec2(i.position.x - 5, i.position.y - 5)
+            p2 = Vec2(i.position.x + 5, i.position.y + 5)
+            self.draw_elipse(p1, p2, color_enemies)
 
-    for i in wdata.enemies:
-        p1 = Vec2(i.position.x - 5, i.position.y - 5)
-        p2 = Vec2(i.position.x + 5, i.position.y + 5)
-        draw_elipse(p1, p2, sc, color_enemies, sc_size, wdata.map_size)
+        for i in self.world_data.wanted_list:
+            p1 = Vec2(i.position.x - 7, i.position.y - 7)
+            p2 = Vec2(i.position.x + 7, i.position.y + 7)
+            self.draw_elipse(p1, p2, color_wanted_enemy)
 
-    for i in wdata.wanted_list:
-        p1 = Vec2(i.position.x - 7, i.position.y - 7)
-        p2 = Vec2(i.position.x + 7, i.position.y + 7)
-        draw_elipse(p1, p2, sc, color_wanted_enemy, sc_size, wdata.map_size)
+        for i in self.world_data.transports:
+            p1 = Vec2(i.position.x - self.world_data.transport_radius,
+                      i.position.y - self.world_data.transport_radius)
+            p2 = Vec2(i.position.x + self.world_data.transport_radius,
+                      i.position.y + self.world_data.transport_radius)
+            self.draw_elipse(p1, p2, color_transports)
 
-    for i in wdata.transports:
-        p1 = Vec2(i.position.x - wdata.transport_radius,
-                  i.position.y - wdata.transport_radius)
-        p2 = Vec2(i.position.x + wdata.transport_radius,
-                  i.position.y + wdata.transport_radius)
-        draw_elipse(p1, p2, sc, color_transports, sc_size, wdata.map_size)
+        pygame.display.update()
 
     # for i in wdata.anomalies:
     #     to_del.append(can.create_oval(i.position.x - i.effective_radius, i.position.y - i.effective_radius,

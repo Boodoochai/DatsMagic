@@ -4,7 +4,8 @@ from datsmagic.WorldData import WorldData
 from datsmagic.Ship import Ship
 import pygame
 from datsmagic.Vec2 import Vec2
-
+from datsmagic.Visual import Visualizer
+import time
 '''
 Управляет всем приложением.
 '''
@@ -15,6 +16,7 @@ class Engine:
         self.server_handler = server_handler_arg
         self.logger: Logger = logger
         self.world_data = WorldData()
+        self.Visualizer = Visualizer(self.world_data)
 
     def init_world_data(self):
         self.server_handler.request_outer(self.world_data)
@@ -23,19 +25,39 @@ class Engine:
         self.logger.system.info("Initalizing world data.")
         self.init_world_data()
         move_num = 0
-        self.screen_size = Vec2(1300, 1300)
-        self.sc = pygame.display.set_mode((self.screen_size.x, self.screen_size.y))
 
         while True:
             move_num += 1
-            self.logger.system.info(f"Starting move number {move_num}.")
+            self.logger.main_timeline.info(f"Starting move number {move_num}.")
+            start_time = int(round(time.time() * 1000))
             self.do_move()
-            pygame.display.update()
+            end_time = int(round(time.time() * 1000))
+            self.logger.main_timeline.info(f"Done move number {move_num}. Time spend: {end_time - start_time}ms.")
 
     def move_ships(self):
         Tactics.update_ship_acceleration_to_nearest_bounty(self.world_data)
 
     def do_move(self):
+        # Moving ships
+        self.logger.main_timeline.info(f"Start moving ships.")
+        start_time = int(round(time.time() * 1000))
         self.move_ships()
+        end_time = int(round(time.time() * 1000))
+        self.logger.main_timeline.info(
+            f"End moving ships. Time spend: {end_time - start_time}ms.")
+
+        # Do server request
+        self.logger.main_timeline.info(f"Start handle request.")
+        start_time = int(round(time.time() * 1000))
         self.server_handler.request_outer(self.world_data)
-        Visual.draw(self.world_data, self.sc, self.screen_size)
+        end_time = int(round(time.time() * 1000))
+        self.logger.main_timeline.info(
+            f"End handle request. Time spend: {end_time - start_time}ms.")
+
+        # Draw map
+        self.logger.main_timeline.info(f"Start drawing.")
+        start_time = int(round(time.time() * 1000))
+        Visual.draw()
+        end_time = int(round(time.time() * 1000))
+        self.logger.main_timeline.info(
+            f"End drawing. Time spend: {end_time - start_time}ms.")
