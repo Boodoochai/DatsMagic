@@ -1,7 +1,7 @@
 from datsmagic.WorldData import WorldData
 # from tkinter import *
 
-def draw(wdata : WorldData, can : Canvas):
+def draw(wdata : WorldData, can):
 
     to_del = []
 
