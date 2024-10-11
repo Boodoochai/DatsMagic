@@ -2,9 +2,10 @@ from datsmagic.Vec2 import Vec2
 
 class Ship:
     def __init__(self) -> None:
-        self.position = Vec2()
+        self.acceleration = Vec2()
         self.to_atack = Vec2()
-        self.activate_shield = Vec2()
+        self.activate_shield = False
+        self.position = Vec2()
         self.id = ""
         self.anomaly_acceleration = Vec2()
         self.atack_cooldown_ms = 0
