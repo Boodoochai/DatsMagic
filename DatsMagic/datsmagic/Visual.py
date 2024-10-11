@@ -12,9 +12,6 @@ def draw_elipse(p1: Vec2, p2: Vec2, sc, color):
 
 
 def draw(wdata: WorldData, sc, sc_size: Vec2):
-
-    to_del = []
-
     WHITE = (255, 255, 255)
     BLUE = (0, 0, 255)
     RED = (255, 0, 0)
