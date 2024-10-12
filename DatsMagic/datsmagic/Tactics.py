@@ -327,7 +327,8 @@ def run_to_neariest_money_tangential(world_data: WorldData, ship: Ship, delta_ti
 
                 ax = (distance - vx * t) * 2 / (t * t)
 
-                acceleration = Vec2(ax, mid)
+                acceleration = ship_bounty.mul(ax)
+                acceleration.add(ship_bounty.rotate90().mul(-mid))
 
                 if acceleration.magnitude() >= world_data.max_accel:
                     ayr = mid
