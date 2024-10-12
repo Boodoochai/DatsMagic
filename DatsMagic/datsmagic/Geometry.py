@@ -2,6 +2,7 @@ import math
 
 from datsmagic.Vec2 import Vec2
 
+E = 1e-6
 
 def point_to_segment_distance(point: Vec2, segment_start: Vec2, segment_end: Vec2) -> float:
     start_point = point.copy().diff(segment_start)

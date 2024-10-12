@@ -42,6 +42,13 @@ class ServerHandler:
         req_data = {"transports": []}
         for i in range(len(world_data.transports)):
             cur_ship = world_data.transports[i]
+
+            E = 1e-6
+
+            if cur_ship.acceleration.magnitude() > world_data.max_accel - E:
+                cur_ship.acceleration.normalize()
+                cur_ship.acceleration.multiply(world_data.max_accel - E)
+
             req_data['transports'].append(dict())
             req_data['transports'][-1]['acceleration'] = {
                 'x': cur_ship.acceleration.x, 'y': cur_ship.acceleration.y}
