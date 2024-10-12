@@ -307,9 +307,9 @@ def run_to_neariest_money_tangential(world_data: WorldData, ship: Ship, delta_ti
     if world_data.bounties:
         # Проверяем, направлена ли текущая скорость корабля на монетку
         bounty = find_closest_angle_bounty(ship, world_data)
-        closest_bounty = Vec2(bounty.x, bounty.y)
 
-        if closest_bounty:
+        if bounty:
+            closest_bounty = Vec2(bounty.x, bounty.y)
 
             touching = Geometry.find_tangents(
                 closest_bounty, bounty.radius, ship.position
