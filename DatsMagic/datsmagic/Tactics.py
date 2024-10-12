@@ -128,7 +128,7 @@ def find_closest_angle_bounty(ship: Ship, world_data: WorldData) -> Money:
 
         distance = ship_bounty.magnitude()
 
-        if angle < math.pi / 3 and distance < closest_distance:
+        if angle < math.pi / 4 and distance < closest_distance:
             closest_distance = distance
             closest_bounty = bounty
 
@@ -310,7 +310,7 @@ def run_to_neariest_money_tangential(world_data: WorldData, ship: Ship, delta_ti
             closest_bounty = Vec2(bounty.x, bounty.y)
 
             til = 0.0
-            tir = 4
+            tir = 10
 
             ship_bounty = closest_bounty.diff(ship.position)
             distance = ship_bounty.magnitude()

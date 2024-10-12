@@ -24,7 +24,7 @@ class ServerHandler:
         self.logger: Logger = logger
 
     def request(self, request_data):
-        server_url = self.test_server_url
+        server_url = self.server_url
         self.logger.system.info("Doing player request.")
         head = {self.token_header_parametr_name: self.token}
         response = requests.post(url=server_url +
