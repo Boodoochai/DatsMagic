@@ -341,6 +341,11 @@ def run_to_neariest_money_tangential(world_data: WorldData, ship: Ship, delta_ti
                 ship.acceleration = direction_to_bounty.mul(world_data.max_accel)
             else:
                 reflect_direct = Geometry.reflect_vector(direction_to_bounty, ship.velocit)
+
+                if reflect_direct.cross(direction_to_bounty) > 0:
+                    reflect_direct = reflect_direct.rotate_angle(5)
+                else:
+                    reflect_direct = reflect_direct.rotate_angle(-5)
                 reflect_direct.normalize()
 
                 ship.acceleration = reflect_direct.mul(world_data.max_accel)
