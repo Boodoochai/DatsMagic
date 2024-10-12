@@ -264,7 +264,7 @@ def run_to_neariest_money(world_data: WorldData, ship: Ship, delta_time=1 / 3, m
             direction_to_bounty = closest_bounty.diff(ship.position)
             direction_to_bounty.normalize()
             dot_product = ship.velocity.dot(direction_to_bounty)
-            dot_product.multiply(1 / ship.velocity.magnitude())
+            dot_product *= 1 / ship.velocity.magnitude()
 
             angle_to_ship = math.acos(dot_product) if -1 <= dot_product <= 1 else 0
 
