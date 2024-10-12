@@ -5,14 +5,15 @@ import pygame
 
 class Visualizer:
     def __init__(self, world_data: WorldData) -> None:
-        self.screen_size = Vec2(1300, 1300)
+        self.screen_size = Vec2(1000, 1000)
         self.screen = pygame.display.set_mode(
             (self.screen_size.x, self.screen_size.y))
         self.world_data = world_data
 
     def translate_coordinates(self, coords: Vec2) -> Vec2:
-        return Vec2(coords.x / self.world_data.map_size.x * self.screen_size.x,
-                    coords.y / self.world_data.map_size.y * self.screen_size.y)
+        coords = Vec2(coords.x + 2000, coords.y + 2000)
+        return Vec2(coords.x / (self.world_data.map_size.x + 4000) * self.screen_size.x,
+                    coords.y / (self.world_data.map_size.y + 4000) * self.screen_size.y)
 
     def draw_elipse(self, p1: Vec2, p2: Vec2, color):
         p1 = self.translate_coordinates(p1)
