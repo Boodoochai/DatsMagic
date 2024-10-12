@@ -429,7 +429,7 @@ def complex_money_tactic(world_data: WorldData):
     braking_margin = .0
     delta_stop_time = 1 / 3
     max_angle = math.pi / 6
-    max_money_angle = math.pi / 6
+    max_money_angle = math.pi / 12
 
     for ship in world_data.transports:
         complex_ship_money_tactic(world_data, ship, braking_margin, delta_stop_time, max_angle, max_money_angle)
