@@ -1,5 +1,6 @@
 from datsmagic import Tactics, Visual, ShoutTactic
 from datsmagic.Logger import Logger
+from datsmagic.Shield import activate_shields
 from datsmagic.WorldData import WorldData
 from datsmagic.Ship import Ship
 #import pygame
@@ -37,6 +38,8 @@ class Engine:
     def move_ships(self):
         Tactics.complex_money_tactic(self.world_data)
         ShoutTactic.find_best_target_for_ships(self.world_data)
+        activate_shields(self.world_data)
+
 
     def do_move(self):
         # Moving ships

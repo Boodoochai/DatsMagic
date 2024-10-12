@@ -45,10 +45,11 @@ class ServerHandler:
 
             E = 1e-6
 
-            cur_ship.acceleration.multiply(3)
+            # cur_ship.acceleration.multiply(10)
 
-            cur_ship.acceleration.normalize()
-            cur_ship.acceleration.multiply(world_data.max_accel - E)
+            if cur_ship.acceleration.magnitude() > world_data.max_accel - E:
+                cur_ship.acceleration.normalize()
+                cur_ship.acceleration.multiply(world_data.max_accel - E)
 
             req_data['transports'].append(dict())
             req_data['transports'][-1]['acceleration'] = {
