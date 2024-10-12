@@ -207,7 +207,7 @@ def update_ship_acceleration_to_nearest_bounty(world_data: WorldData, ship: Ship
             for anomaly in world_data.anomalies:
                 # Вычисляем расстояние от монетки к отрезку (корабль к монетке)
                 if point_to_segment_distance(bounty_position, ship.position,
-                                             anomaly.position) < anomaly.radius + 40:
+                                             anomaly.position) < anomaly.radius:
                     intersects_anomaly = True
                     break
 
@@ -223,7 +223,7 @@ def update_ship_acceleration_to_nearest_bounty(world_data: WorldData, ship: Ship
         direction.normalize()
 
         # Устанавливаем новое ускорение корабля в направлении монеты
-        ship.self_acceleration = direction.mul(world_data.max_accel)
+        ship.acceleration = direction.mul(world_data.max_accel)
 
 
 def update_all_ship_acceleration_to_nearest_bounty(world_data: WorldData):
@@ -415,6 +415,8 @@ def complex_ship_money_tactic(world_data: WorldData, ship: Ship, braking_margin=
 
     if run_to_neariest_money(world_data, ship, delta_time, max_money_angle, min_unstopable_velocity):
         return
+
+    print('HUI')
 
     if apply_tangential_acceleration(world_data, ship, max_angle):
         return

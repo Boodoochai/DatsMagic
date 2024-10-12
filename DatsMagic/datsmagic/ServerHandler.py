@@ -45,9 +45,9 @@ class ServerHandler:
 
             E = 1e-6
 
-            if cur_ship.acceleration.magnitude() > world_data.max_accel - E:
-                cur_ship.acceleration.normalize()
-                cur_ship.acceleration.multiply(world_data.max_accel - E)
+            # if cur_ship.acceleration.magnitude() > world_data.max_accel - E:
+            cur_ship.acceleration.normalize()
+            cur_ship.acceleration.multiply(world_data.max_accel - E)
 
             req_data['transports'].append(dict())
             req_data['transports'][-1]['acceleration'] = {
@@ -147,9 +147,9 @@ class ServerHandler:
             ship.health = transport_resp.get('health', 0)
             ship.id = transport_resp.get('id', "")
 
-            ship.self_acceleration.x = transport_resp.get(
+            ship.acceleration.x = transport_resp.get(
                 'selfAcceleration', {}).get('x', 0)
-            ship.self_acceleration.y = transport_resp.get(
+            ship.acceleration.y = transport_resp.get(
                 'selfAcceleration', {}).get('y', 0)
 
             ship.shield_cooldown_ms = transport_resp.get('shieldCooldownMs', 0)
