@@ -334,7 +334,7 @@ def run_to_neariest_money_tangential(world_data: WorldData, ship: Ship, delta_ti
             # Вычисляем вектор направления на монетку
 
             best_bounty = None
-            best_bounty_cost = float("-inf")
+            best_bounty_cost = float("inf")
 
             for point in touching:
                 direction_to_bounty = point.diff(ship.position)
@@ -344,7 +344,7 @@ def run_to_neariest_money_tangential(world_data: WorldData, ship: Ship, delta_ti
 
                 angle = math.acos(dot_product) if -1 <= dot_product <= 1 else 0
 
-                if best_bounty_cost < angle:
+                if best_bounty_cost > angle:
                     best_bounty = point
                     best_bounty_cost = angle
 
