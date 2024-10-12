@@ -276,6 +276,29 @@ def run_to_neariest_money(world_data: WorldData, ship: Ship, delta_time=1 / 3, m
             return True
     return False
 
+# updateОсновная тактика
+def run_to_neariest_money_tangential(world_data: WorldData, ship: Ship, delta_time=1 / 3, max_angle = math.pi/6, min_unstopable_velocity = 20.0):
+    # Если корабль вне зоны действия аномалий, проверяем ближайшую монетку
+    if world_data.bounties:
+        # Проверяем, направлена ли текущая скорость корабля на монетку
+        closest_bounty = find_closest_bounty(ship, world_data)
+
+        if closest_bounty:
+            # Вычисляем вектор направления на монетку
+            direction_to_bounty = closest_bounty.diff(ship.position)
+            direction_to_bounty.normalize()
+            dot_product = ship.velocity.dot(direction_to_bounty)
+
+            if dot_product <= 0:
+                ship.acceleration = direction_to_bounty.mul(world_data.max_accel)
+            else:
+                reflect_direct = Geometry.reflect_vector(ship.velocity, direction_to_bounty)
+                reflect_direct.normalize()
+
+                ship.acceleration = reflect_direct.mul(world_data.max_accel)
+
+            return True
+    return False
 
 def apply_tangential_acceleration(world_data: WorldData, ship: Ship, anomaly: Anomali, max_angle: float = math.pi / 6):
     # Вычисляем расстояние от корабля до аномалии
@@ -413,7 +436,7 @@ def complex_ship_money_tactic(world_data: WorldData, ship: Ship, braking_margin=
     if anomaly_running_away(world_data, ship, braking_margin):
         return
 
-    if run_to_neariest_money(world_data, ship, delta_time, max_money_angle, min_unstopable_velocity):
+    if run_to_neariest_money_tangential(world_data, ship, delta_time, max_money_angle, min_unstopable_velocity):
         return
 
     print('HUI')
