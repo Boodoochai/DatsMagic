@@ -270,7 +270,7 @@ def run_to_neariest_money(world_data: WorldData, ship: Ship, delta_time=1 / 3, m
             angle_to_ship = math.acos(dot_product) if -1 <= dot_product <= 1 else 0
 
             # Если текущая скорость корабля не направлена на монетку, останавливаем корабль
-            if ship.velocity.magnitude() > Geometry.E and  angle_to_ship > max_angle:
+            if ship.velocity.magnitude() > 3 and  angle_to_ship > max_angle:
                 slow_down_ship(ship, delta_time)  # Останавливаем корабль
 
             return True
