@@ -119,9 +119,10 @@ def find_closest_angle_bounty(ship: Ship, world_data: WorldData) -> Vec2:
 
     for bounty in world_data.bounties:
         bounty_position = Vec2(bounty.x, bounty.y)
-        ship_bounty = ship.position.diff(bounty_position)
+        ship_bounty = bounty_position.diff(ship.position)
 
         dot_product = ship_bounty.dot(ship.velocity)
+        dot_product /= (ship_bounty.magnitude() * ship.position.magnitude())
 
         angle = math.acos(dot_product) if -1 <= dot_product <= 1 else 0
 
