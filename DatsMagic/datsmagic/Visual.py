@@ -5,7 +5,7 @@ import pygame
 
 class Visualizer:
     def __init__(self, world_data: WorldData) -> None:
-        self.screen_size = Vec2(1300, 1300)
+        self.screen_size = Vec2(1000, 1000)
         self.screen = pygame.display.set_mode(
             (self.screen_size.x, self.screen_size.y))
         self.world_data = world_data
