@@ -310,7 +310,7 @@ def run_to_neariest_money_tangential(world_data: WorldData, ship: Ship, delta_ti
             closest_bounty = Vec2(bounty.x, bounty.y)
 
             til = 0.0
-            tir = 10
+            tir = 3
 
             ship_bounty = closest_bounty.diff(ship.position)
             distance = ship_bounty.magnitude()
