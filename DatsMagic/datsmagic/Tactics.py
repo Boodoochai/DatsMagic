@@ -410,8 +410,8 @@ def complex_ship_money_tactic(world_data: WorldData, ship: Ship, braking_margin=
     if apply_anomaly_effects(world_data, ship):
         return
 
-    if anomaly_running_away(world_data, ship, braking_margin):
-        return
+    # if anomaly_running_away(world_data, ship, braking_margin):
+    #     return
 
     if run_to_neariest_money(world_data, ship, delta_time, max_money_angle):
         return
