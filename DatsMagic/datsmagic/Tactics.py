@@ -250,7 +250,7 @@ def anomaly_running_away(world_data: WorldData, ship: Ship, braking_margin=10.0)
 
 
 # Основная тактика
-def run_to_neariest_money(world_data: WorldData, ship: Ship, delta_time=1 / 3, max_angle = math.pi/6):
+def run_to_neariest_money(world_data: WorldData, ship: Ship, delta_time=1 / 3, max_angle = math.pi/6, min_unstopable_velocity = 20.0):
     # Если корабль вне зоны действия аномалий, проверяем ближайшую монетку
     if world_data.bounties:
         # Вызываем логику движения к ближайшей монетке
@@ -270,7 +270,7 @@ def run_to_neariest_money(world_data: WorldData, ship: Ship, delta_time=1 / 3, m
             angle_to_ship = math.acos(dot_product) if -1 <= dot_product <= 1 else 0
 
             # Если текущая скорость корабля не направлена на монетку, останавливаем корабль
-            if ship.velocity.magnitude() > 3 and  angle_to_ship > max_angle:
+            if ship.velocity.magnitude() > min_unstopable_velocity and  angle_to_ship > max_angle:
                 slow_down_ship(ship, delta_time)  # Останавливаем корабль
 
             return True
@@ -406,14 +406,14 @@ def apply_anomaly_effects(world_data: WorldData, ship: Ship):
 
 
 def complex_ship_money_tactic(world_data: WorldData, ship: Ship, braking_margin=10.0, delta_time=1 / 3,
-                              max_angle=math.pi / 6, max_money_angle = math.pi / 6):
+                              max_angle=math.pi / 6, max_money_angle = math.pi / 6, min_unstopable_velocity = 20.0):
     if apply_anomaly_effects(world_data, ship):
         return
 
     # if anomaly_running_away(world_data, ship, braking_margin):
     #     return
 
-    if run_to_neariest_money(world_data, ship, delta_time, max_money_angle):
+    if run_to_neariest_money(world_data, ship, delta_time, max_money_angle, min_unstopable_velocity):
         return
 
     if apply_tangential_acceleration(world_data, ship, max_angle):
@@ -430,6 +430,7 @@ def complex_money_tactic(world_data: WorldData):
     delta_stop_time = 1 / 3
     max_angle = math.pi / 6
     max_money_angle = math.pi / 12
+    min_unstopable_velocity = 20
 
     for ship in world_data.transports:
-        complex_ship_money_tactic(world_data, ship, braking_margin, delta_stop_time, max_angle, max_money_angle)
+        complex_ship_money_tactic(world_data, ship, braking_margin, delta_stop_time, max_angle, max_money_angle, min_unstopable_velocity)
