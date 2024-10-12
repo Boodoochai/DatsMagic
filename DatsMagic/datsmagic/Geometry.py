@@ -113,3 +113,16 @@ def cirlices_intersection(o: Vec2, r: float, o2: Vec2, r2: float) -> list[Vec2]:
         answer.append(ans2)
 
     return answer
+
+
+def reflect_vector(v1: Vec2, v2: Vec2) -> Vec2:
+    # Вычисляем угол между двумя векторами
+    dot_product = v1.cross(v2)
+    dot_product /= (v1.magnitude() * v2.magnitude())
+
+    angle = math.asin(dot_product) if -1 <= dot_product <= 1 else 0
+
+    # Отражаем первый вектор относительно второго на удвоенный угол
+    reflected_vector = v1.rotate_angle(2 * angle)
+
+    return reflected_vector
