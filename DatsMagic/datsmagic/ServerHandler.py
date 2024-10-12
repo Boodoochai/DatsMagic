@@ -24,10 +24,14 @@ class ServerHandler:
         self.logger: Logger = logger
 
     def request(self, request_data):
+<<<<<<< HEAD
         server_url = self.server_url
+=======
+        Server_url = self.test_server_url
+>>>>>>> origin/HEAD
         self.logger.system.info("Doing player request.")
         head = {self.token_header_parametr_name: self.token}
-        response = requests.get(url=server_url +
+        response = requests.get(url=Server_url +
                                  "play/magcarp/player/move", json=request_data, headers=head)
         self.logger.system.info("Player request Done.")
 
@@ -56,6 +60,8 @@ class ServerHandler:
             req_data['transports'][-1]['attack'] = {'x': int(cur_ship.to_atack.x),
                                                     'y': int(cur_ship.to_atack.y)}
             req_data['transports'][-1]['id'] = cur_ship.id
+        print(world_data.transports)
+        print(req_data)
         return req_data
 
     def update_world_data(self, resp_data: dict, world_data: WorldData):

@@ -2,7 +2,7 @@ from datsmagic import Tactics, Visual
 from datsmagic.Logger import Logger
 from datsmagic.WorldData import WorldData
 from datsmagic.Ship import Ship
-import pygame
+#import pygame
 from datsmagic.Vec2 import Vec2
 from datsmagic.Visual import Visualizer
 import time
@@ -16,7 +16,7 @@ class Engine:
         self.server_handler = server_handler_arg
         self.logger: Logger = logger
         self.world_data = WorldData()
-        self.visualizer = Visualizer(self.world_data)
+        #self.visualizer = Visualizer(self.world_data)
 
     def init_world_data(self):
         self.server_handler.request_outer(self.world_data)
@@ -35,7 +35,7 @@ class Engine:
             self.logger.main_timeline.info(f"Done move number {move_num}. Time spend: {end_time - start_time}ms.")
 
     def move_ships(self):
-        Tactics.update_ship_acceleration_to_nearest_bounty(self.world_data)
+        Tactics.complex_money_tactic(self.world_data)
 
     def do_move(self):
         # Moving ships
@@ -55,9 +55,9 @@ class Engine:
             f"End handle request. Time spend: {end_time - start_time}ms.")
 
         # Draw map
-        self.logger.main_timeline.info(f"Start drawing.")
-        start_time = int(round(time.time() * 1000))
-        self.visualizer.draw()
-        end_time = int(round(time.time() * 1000))
-        self.logger.main_timeline.info(
-            f"End drawing. Time spend: {end_time - start_time}ms.")
+        # self.logger.main_timeline.info(f"Start drawing.")
+        # start_time = int(round(time.time() * 1000))
+        # self.visualizer.draw()
+        # end_time = int(round(time.time() * 1000))
+        # self.logger.main_timeline.info(
+        #    f"End drawing. Time spend: {end_time - start_time}ms.")
