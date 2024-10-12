@@ -530,18 +530,18 @@ def complex_ship_money_tactic(world_data: WorldData, ship: Ship, braking_margin=
     if run_to_neariest_money_tangential(world_data, ship, delta_time, max_money_angle, min_unstopable_velocity):
         return
 
-    if run_to_neariest_money(world_data, ship, max_angle, max_money_angle, min_unstopable_velocity):
-        return
-
-    print('HUI')
-
-    anomaly_to_apply = find_closest_anomaly(ship, world_data)
-
-    if apply_tangential_acceleration(world_data, ship, anomaly_to_apply, max_angle):
-        return
-    # Если монеток поблизости нет, направляем корабль к ближайшей аномалии
-    if apply_anomaly_gravity_for_ship(world_data, ship):
-        return
+    # if run_to_neariest_money(world_data, ship, max_angle, max_money_angle, min_unstopable_velocity):
+    #     return
+    #
+    # print('HUI')
+    #
+    # anomaly_to_apply = find_closest_anomaly(ship, world_data)
+    #
+    # if apply_tangential_acceleration(world_data, ship, anomaly_to_apply, max_angle):
+    #     return
+    # # Если монеток поблизости нет, направляем корабль к ближайшей аномалии
+    # if apply_anomaly_gravity_for_ship(world_data, ship):
+    #     return
 
 
 def complex_money_tactic(world_data: WorldData):
