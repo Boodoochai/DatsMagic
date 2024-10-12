@@ -1,6 +1,6 @@
 import math
 
-from datsmagic import WorldData, Ship, Geometry, Anomali
+from datsmagic import WorldData, Ship, Geometry, Anomali, Money
 from datsmagic.Vec2 import Vec2
 
 from datsmagic.Geometry import point_to_segment_distance, find_tangents, cirlices_intersection
@@ -113,7 +113,7 @@ def find_closest_bounty(ship: Ship, world_data: WorldData) -> Vec2:
     return closest_bounty
 
 # тут берётся из всех в радиусе видимости 300
-def find_closest_angle_bounty(ship: Ship, world_data: WorldData) -> Vec2:
+def find_closest_angle_bounty(ship: Ship, world_data: WorldData) -> Money:
     closest_bounty = None
     closest_distance = float('inf')
 
@@ -130,7 +130,7 @@ def find_closest_angle_bounty(ship: Ship, world_data: WorldData) -> Vec2:
 
         if angle < math.pi / 6 and distance < closest_distance:
             closest_distance = distance
-            closest_bounty = bounty_position
+            closest_bounty = bounty
 
     return closest_bounty
 
@@ -306,11 +306,34 @@ def run_to_neariest_money_tangential(world_data: WorldData, ship: Ship, delta_ti
 
     if world_data.bounties:
         # Проверяем, направлена ли текущая скорость корабля на монетку
-        closest_bounty = find_closest_angle_bounty(ship, world_data)
+        bounty = find_closest_angle_bounty(ship, world_data)
+        closest_bounty = Vec2(bounty.x, bounty.y)
 
         if closest_bounty:
+
+            touching = Geometry.find_tangents(
+                closest_bounty, bounty.radius, ship.position
+            )
+
+            touching.append(closest_bounty)
             # Вычисляем вектор направления на монетку
-            direction_to_bounty = closest_bounty.diff(ship.position)
+
+            best_bounty = None
+            best_bounty_cost = float("inf")
+
+            for point in touching:
+                direction_to_bounty = point.diff(ship.position)
+                direction_to_bounty.normalize()
+                dot_product = ship.velocity.dot(direction_to_bounty)
+                dot_product /= ship.velocity.magnitude()
+
+                angle = math.acos(dot_product) if -1 <= dot_product <= 1 else 0
+
+                if best_bounty_cost > angle:
+                    best_bounty = point
+                    best_bounty_cost = angle
+
+            direction_to_bounty = best_bounty.diff(ship.position)
             direction_to_bounty.normalize()
             dot_product = ship.velocity.dot(direction_to_bounty)
 
