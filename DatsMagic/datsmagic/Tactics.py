@@ -250,7 +250,7 @@ def anomaly_running_away(world_data: WorldData, ship: Ship, braking_margin=10.0)
 
 
 # Основная тактика
-def run_to_neariest_money(world_data: WorldData, ship: Ship, delta_time=1 / 3):
+def run_to_neariest_money(world_data: WorldData, ship: Ship, delta_time=1 / 3, max_angle = math.pi/6):
     # Если корабль вне зоны действия аномалий, проверяем ближайшую монетку
     if world_data.bounties:
         # Вызываем логику движения к ближайшей монетке
@@ -263,9 +263,13 @@ def run_to_neariest_money(world_data: WorldData, ship: Ship, delta_time=1 / 3):
             # Вычисляем вектор направления на монетку
             direction_to_bounty = closest_bounty.diff(ship.position)
             direction_to_bounty.normalize()
+            dot_product = ship.velocity.dot(direction_to_bounty)
+            dot_product.multiply(1 / ship.velocity.magnitude())
+
+            angle_to_ship = math.acos(dot_product) if -1 <= dot_product <= 1 else 0
 
             # Если текущая скорость корабля не направлена на монетку, останавливаем корабль
-            if ship.velocity.magnitude() > Geometry.E and ship.velocity.dot(direction_to_bounty) <= 0:
+            if ship.velocity.magnitude() > Geometry.E and  angle_to_ship > max_angle:
                 slow_down_ship(ship, delta_time)  # Останавливаем корабль
 
             return True
@@ -401,14 +405,14 @@ def apply_anomaly_effects(world_data: WorldData, ship: Ship):
 
 
 def complex_ship_money_tactic(world_data: WorldData, ship: Ship, braking_margin=10.0, delta_time=1 / 3,
-                              max_angle=math.pi / 6):
+                              max_angle=math.pi / 6, max_money_angle = math.pi / 6):
     if apply_anomaly_effects(world_data, ship):
         return
 
     if anomaly_running_away(world_data, ship, braking_margin):
         return
 
-    if run_to_neariest_money(world_data, ship, delta_time):
+    if run_to_neariest_money(world_data, ship, delta_time, max_money_angle):
         return
 
     if apply_tangential_acceleration(world_data, ship, max_angle):
@@ -424,6 +428,7 @@ def complex_money_tactic(world_data: WorldData):
     braking_margin = 10.0
     delta_stop_time = 1 / 3
     max_angle = math.pi / 6
+    max_money_angle = math.pi / 6
 
     for ship in world_data.transports:
-        complex_ship_money_tactic(world_data, ship, braking_margin, delta_stop_time, max_angle)
+        complex_ship_money_tactic(world_data, ship, braking_margin, delta_stop_time, max_angle, max_money_angle)
