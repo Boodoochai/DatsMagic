@@ -128,7 +128,7 @@ def find_closest_angle_bounty(ship: Ship, world_data: WorldData) -> Money:
 
         distance = ship_bounty.magnitude()
 
-        if angle < math.pi / 6 and distance < closest_distance:
+        if angle < math.pi / 3 and distance < closest_distance:
             closest_distance = distance
             closest_bounty = bounty
 
@@ -552,7 +552,7 @@ def complex_money_tactic(world_data: WorldData):
     braking_margin = -10.0
     delta_stop_time = 1 / 3
     max_angle = math.pi / 6
-    max_money_angle = math.pi / 12
+    max_money_angle = math.pi / 3
     min_unstopable_velocity = 20
 
     for ship in world_data.transports:
