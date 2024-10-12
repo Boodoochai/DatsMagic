@@ -309,6 +309,9 @@ def run_to_neariest_money_tangential(world_data: WorldData, ship: Ship, delta_ti
         if bounty:
             closest_bounty = Vec2(bounty.x, bounty.y)
 
+
+
+
             # direction_to_bounty = closest_bounty.diff(ship.position)
             # direction_to_bounty.normalize()
             #
@@ -326,41 +329,41 @@ def run_to_neariest_money_tangential(world_data: WorldData, ship: Ship, delta_ti
             #     direction_bounty_90.mul(ay)))
 
 
-            touching = Geometry.find_tangents(
-                closest_bounty, bounty.radius, ship.position
-            )
-
-            touching.append(closest_bounty)
-            # Вычисляем вектор направления на монетку
-
-            best_bounty = None
-            best_bounty_cost = float("-inf")
-
-            for point in touching:
-                direction_to_bounty = point.diff(ship.position)
-                direction_to_bounty.normalize()
-                dot_product = ship.velocity.dot(direction_to_bounty)
-                dot_product /= ship.velocity.magnitude()
-
-                angle = math.acos(dot_product) if -1 <= dot_product <= 1 else 0
-
-                if best_bounty_cost < angle:
-                    best_bounty = point
-                    best_bounty_cost = angle
-
-            direction_to_bounty = best_bounty.diff(ship.position)
-            direction_to_bounty.normalize()
-            dot_product = ship.velocity.dot(direction_to_bounty)
-
-
-            if dot_product <= 0:
-                ship.acceleration = direction_to_bounty.mul(world_data.max_accel)
-            else:
-                reflect_direct = Geometry.reflect_vector(direction_to_bounty, ship.velocit)
-
-                reflect_direct.normalize()
-
-                ship.acceleration = reflect_direct.mul(world_data.max_accel)
+            # touching = Geometry.find_tangents(
+            #     closest_bounty, bounty.radius, ship.position
+            # )
+            #
+            # touching.append(closest_bounty)
+            # # Вычисляем вектор направления на монетку
+            #
+            # best_bounty = None
+            # best_bounty_cost = float("-inf")
+            #
+            # for point in touching:
+            #     direction_to_bounty = point.diff(ship.position)
+            #     direction_to_bounty.normalize()
+            #     dot_product = ship.velocity.dot(direction_to_bounty)
+            #     dot_product /= ship.velocity.magnitude()
+            #
+            #     angle = math.acos(dot_product) if -1 <= dot_product <= 1 else 0
+            #
+            #     if best_bounty_cost < angle:
+            #         best_bounty = point
+            #         best_bounty_cost = angle
+            #
+            # direction_to_bounty = best_bounty.diff(ship.position)
+            # direction_to_bounty.normalize()
+            # dot_product = ship.velocity.dot(direction_to_bounty)
+            #
+            #
+            # if dot_product <= 0:
+            #     ship.acceleration = direction_to_bounty.mul(world_data.max_accel)
+            # else:
+            #     reflect_direct = Geometry.reflect_vector(direction_to_bounty, ship.velocit)
+            #
+            #     reflect_direct.normalize()
+            #
+            #     ship.acceleration = reflect_direct.mul(world_data.max_accel)
 
             return True
     return False
