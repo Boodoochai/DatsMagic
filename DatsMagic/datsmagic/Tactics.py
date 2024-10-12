@@ -115,7 +115,7 @@ def find_closest_bounty(ship: Ship, world_data: WorldData) -> Vec2:
 # тут берётся из всех в радиусе видимости 300
 def find_closest_angle_bounty(ship: Ship, world_data: WorldData) -> Vec2:
     closest_bounty = None
-    closest_angle = float('inf')
+    closest_distance = float('inf')
 
     for bounty in world_data.bounties:
         bounty_position = Vec2(bounty.x, bounty.y)
@@ -128,8 +128,8 @@ def find_closest_angle_bounty(ship: Ship, world_data: WorldData) -> Vec2:
 
         distance = ship_bounty.magnitude()
 
-        if angle < closest_angle and distance < 300:
-            closest_angle = angle
+        if angle < math.pi / 6 and distance < closest_distance:
+            closest_distance = distance
             closest_bounty = bounty_position
 
     return closest_bounty
