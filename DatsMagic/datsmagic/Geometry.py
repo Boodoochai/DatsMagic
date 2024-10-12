@@ -4,6 +4,7 @@ from datsmagic.Vec2 import Vec2
 
 E = 1e-6
 
+
 def point_to_segment_distance(point: Vec2, segment_start: Vec2, segment_end: Vec2) -> float:
     start_point = point.copy().diff(segment_start)
     end_point = point.copy().diff(segment_end)
@@ -14,10 +15,11 @@ def point_to_segment_distance(point: Vec2, segment_start: Vec2, segment_end: Vec
     distance = min(start_point.magnitude(), end_point.magnitude())
 
     if start_end.dot(start_point) > 0 and end_start.dot(end_point) > 0:
-        distance = min(distance, abs(start_end.cross(start_point)) / start_end.magnitude() )
+        distance = min(distance, abs(start_end.cross(start_point)) / start_end.magnitude())
 
     # Возвращаем расстояние от исходной точки до проекции
     return distance
+
 
 def find_tangents(o: Vec2, r: float, o2: Vec2) -> list[Vec2]:
     # Разность o и o2
@@ -67,4 +69,47 @@ def find_tangents(o: Vec2, r: float, o2: Vec2) -> list[Vec2]:
 
         answer.append(ans1)
         answer.append(ans2)
+    return answer
+
+
+def cirlices_intersection(o: Vec2, r: float, o2: Vec2, r2: float) -> list[Vec2]:
+    answer = []
+    # Проверка, совпадают ли центры окружностей
+    if o.diff(o2).magnitude() < E:
+        if abs(r2 - r) < E:
+            pass
+        else:
+            pass
+        return answer
+
+    d = o.diff(o2).magnitude()  # Расстояние между центрами окружностей
+
+    k = (r * r - r2 * r2 - d * d) / (-2 * d)
+
+    os = o.diff(o2).mul(k / d).sum(o2)  # Вычисляем центр отрезка между окружностями
+    napr = Vec2(-(o.diff(o2).y), o.diff(o2).x)  # Перпендикулярный вектор
+
+    a = napr.dot(napr)
+    b = 2 * os.diff(o).dot(napr)
+    c = os.diff(o).dot(os.diff(o)) - r * r
+
+    d1 = b * b / 4 - a * c
+
+    # Решение уравнения и вывод
+    if abs(d1) < 1e-8:
+        t = -b / (2 * a)
+        ans = os.sum(napr.mul(t))
+        answer.append(ans)
+    elif d1 < 0:
+        pass
+    else:
+        t1 = (-b / 2 + math.sqrt(d1)) / a
+        t2 = (-b / 2 - math.sqrt(d1)) / a
+
+        ans1 = os.sum(napr.mul(t1))
+        ans2 = os.sum(napr.mul(t2))
+
+        answer.append(ans1)
+        answer.append(ans2)
+
     return answer

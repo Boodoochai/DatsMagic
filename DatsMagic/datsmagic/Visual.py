@@ -1,6 +1,6 @@
 from datsmagic.WorldData import WorldData
-import pygame
 from datsmagic.Vec2 import Vec2
+import pygame
 
 
 class Visualizer:
@@ -11,7 +11,8 @@ class Visualizer:
         self.world_data = world_data
 
     def translate_coordinates(self, coords: Vec2) -> Vec2:
-        return Vec2(coords.x / self.world_data.map_size.x * self.screen_size.x, coords.y / self.world_data.map_size.y * self.screen_size.y)
+        return Vec2(coords.x / self.world_data.map_size.x * self.screen_size.x,
+                    coords.y / self.world_data.map_size.y * self.screen_size.y)
 
     def draw_elipse(self, p1: Vec2, p2: Vec2, color):
         p1 = self.translate_coordinates(p1)

@@ -3,7 +3,7 @@ import math
 from datsmagic import WorldData, Ship, Geometry, Anomali
 from datsmagic.Vec2 import Vec2
 
-from datsmagic.Geometry import point_to_segment_distance, find_tangents
+from datsmagic.Geometry import point_to_segment_distance, find_tangents, cirlices_intersection
 
 '''
 Вот описание функций для документации:
@@ -111,6 +111,17 @@ def find_closest_bounty(ship: Ship, world_data: WorldData) -> Vec2:
             closest_bounty = bounty_position
 
     return closest_bounty
+
+
+def is_point_in_anomaly(world_data: WorldData, point: Vec2) -> bool:
+    for anomaly in world_data.anomalies:
+        # Рассчитываем расстояние от точки до центра аномалии
+        distance_to_anomaly = point.distance_to(anomaly.position)
+
+        # Если расстояние меньше или равно эффективному радиусу, точка в аномалии
+        if distance_to_anomaly <= anomaly.effective_radius - Geometry.E:
+            return True  # Точка находится в аномалии
+    return False  # Точка не в одной из аномалий
 
 
 def apply_anomaly_gravity_for_ship(world_data: WorldData, ship: Ship, braking_margin=10.0):
@@ -295,7 +306,105 @@ def apply_tangential_acceleration(world_data: WorldData, ship: Ship, anomaly: An
     return False
 
 
-def complex_ship_money_tactic(world_data: WorldData, ship: Ship, braking_margin=10.0, delta_time=1 / 3, max_angle = math.pi / 6):
+# тут куб от количества аномалий асимптотика
+def find_valid_intersections(world_data: WorldData) -> list[Vec2]:
+    intersection_points = []
+
+    # Проходим по всем парам аномалий
+    for i in range(len(world_data.anomalies)):
+        for j in range(i + 1, len(world_data.anomalies)):
+            anomaly1 = world_data.anomalies[i]
+            anomaly2 = world_data.anomalies[j]
+
+            # Получаем точки пересечения окружностей аномалий
+            intersections = cirlices_intersection(anomaly1.position, anomaly1.effective_radius,
+                                                  anomaly2.position, anomaly2.effective_radius)
+
+            # Добавляем точки пересечения в общий список, если они не лежат в других аномалиях
+            for point in intersections:
+                if not is_point_in_anomaly(world_data, point):
+                    intersection_points.append(point)
+
+    return intersection_points
+
+
+# Возможно ооочень долгая функция
+def update_ship_acceleration_to_nearest_intersection(world_data: WorldData, ship: Ship, max_distance: float):
+    # Получаем список точек пересечения аномалий
+    intersections = find_valid_intersections(world_data)
+
+    if not intersections:
+        return False
+        # Нет пересечений, ничего не делаем
+
+    closest_point = None
+    closest_distance = float('inf')
+
+    # Ищем ближайшую точку пересечения
+    for point in intersections:
+        distance_to_point = ship.position.distance_to(point)
+
+        # Если точка ближе текущего минимального расстояния и ближе, чем max_distance
+        if distance_to_point < closest_distance and distance_to_point <= max_distance:
+            closest_point = point
+            closest_distance = distance_to_point
+
+    if closest_point:
+        # Вычисляем вектор направления к ближайшей точке пересечения
+        direction_to_point = closest_point.diff(ship.position)
+        direction_to_point.normalize()
+
+        # Устанавливаем ускорение корабля в направлении ближайшей точки пересечения
+        ship.acceleration = direction_to_point.mul(world_data.max_accel)
+
+        return True
+    return False
+
+
+def calculate_anomaly_forces(world_data: WorldData, ship: Ship) -> Vec2:
+    total_force = Vec2(0, 0)
+
+    for anomaly in world_data.anomalies:
+        distance = ship.position.distance_to(anomaly.position)
+
+        if distance > anomaly.effective_radius:
+            continue
+        # Рассчитываем силу воздействия
+        force_magnitude = (anomaly.strength ** 2) / (distance ** 2)
+
+        # Вектор направления от аномалии к кораблю
+        direction = ship.position.diff(anomaly.position)
+        direction.normalize()
+
+        # Умножаем направление на силу воздействия
+        direction.multiply(force_magnitude)
+
+        # Суммируем вектора всех воздействующих аномалий
+        total_force.add(direction)
+
+    return total_force
+
+
+def apply_anomaly_effects(world_data: WorldData, ship: Ship):
+    # Получаем вектор силы от аномалий
+    anomaly_force = calculate_anomaly_forces(world_data, ship)
+
+    # Если вектор силы не равен нулю, задаем ускорение противоположное ему
+    if anomaly_force.magnitude() > 0:
+        # Нормализуем вектор силы
+        anomaly_force.normalize()
+
+        # Устанавливаем ускорение в противоположном направлении
+        ship.acceleration = anomaly_force.mul(-1 * world_data.max_accel)  # Умножаем на максимальное ускорение
+        return True
+    return False
+
+
+def complex_ship_money_tactic(world_data: WorldData, ship: Ship, braking_margin=10.0, delta_time=1 / 3,
+                              max_angle=math.pi / 6):
+    if apply_anomaly_effects(world_data, ship):
+        return
+
     if anomaly_running_away(world_data, ship, braking_margin):
         return
 
