@@ -112,6 +112,27 @@ def find_closest_bounty(ship: Ship, world_data: WorldData) -> Vec2:
 
     return closest_bounty
 
+# тут берётся из всех в радиусе видимости 300
+def find_closest_angle_bounty(ship: Ship, world_data: WorldData) -> Vec2:
+    closest_bounty = None
+    closest_angle = float('inf')
+
+    for bounty in world_data.bounties:
+        bounty_position = Vec2(bounty.x, bounty.y)
+        ship_bounty = ship.position.diff(bounty_position)
+
+        dot_product = ship_bounty.dot(ship.velocity)
+
+        angle = math.acos(dot_product) if -1 <= dot_product <= 1 else 0
+
+        distance = ship_bounty.magnitude()
+
+        if angle < closest_angle and distance < 300:
+            closest_angle = angle
+            closest_bounty = bounty_position
+
+    return closest_bounty
+
 
 def is_point_in_anomaly(world_data: WorldData, point: Vec2) -> bool:
     for anomaly in world_data.anomalies:
@@ -281,7 +302,7 @@ def run_to_neariest_money_tangential(world_data: WorldData, ship: Ship, delta_ti
     # Если корабль вне зоны действия аномалий, проверяем ближайшую монетку
     if world_data.bounties:
         # Проверяем, направлена ли текущая скорость корабля на монетку
-        closest_bounty = find_closest_bounty(ship, world_data)
+        closest_bounty = find_closest_angle_bounty(ship, world_data)
 
         if closest_bounty:
             # Вычисляем вектор направления на монетку
