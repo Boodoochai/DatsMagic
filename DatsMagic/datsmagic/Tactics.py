@@ -395,7 +395,7 @@ def apply_anomaly_effects(world_data: WorldData, ship: Ship):
     anomaly_force = calculate_anomaly_forces(world_data, ship)
 
     # Если вектор силы не равен нулю, задаем ускорение противоположное ему
-    if anomaly_force.magnitude() > 0:
+    if anomaly_force.magnitude() > Geometry.E:
         # Нормализуем вектор силы
         anomaly_force.normalize()
 
@@ -406,7 +406,7 @@ def apply_anomaly_effects(world_data: WorldData, ship: Ship):
 
 
 def complex_ship_money_tactic(world_data: WorldData, ship: Ship, braking_margin=10.0, delta_time=1 / 3,
-                              max_angle=math.pi / 6, max_money_angle = math.pi / 4):
+                              max_angle=math.pi / 6, max_money_angle = math.pi / 6):
     if apply_anomaly_effects(world_data, ship):
         return
 
@@ -426,7 +426,7 @@ def complex_ship_money_tactic(world_data: WorldData, ship: Ship, braking_margin=
 def complex_money_tactic(world_data: WorldData):
     # Сортируем корабли по идентификаторам
     world_data.transports.sort(key=lambda transport: transport.id)
-    braking_margin = 10.0
+    braking_margin = .0
     delta_stop_time = 1 / 3
     max_angle = math.pi / 6
     max_money_angle = math.pi / 6
