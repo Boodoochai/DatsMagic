@@ -24,10 +24,10 @@ class ServerHandler:
         self.logger: Logger = logger
 
     def request(self, request_data):
-        server_url = self.server_url
+        server_url = self.test_server_url
         self.logger.system.info("Doing player request.")
         head = {self.token_header_parametr_name: self.token}
-        response = requests.get(url=server_url +
+        response = requests.post(url=server_url +
                                  "play/magcarp/player/move", json=request_data, headers=head)
         self.logger.system.info("Player request Done.")
 
