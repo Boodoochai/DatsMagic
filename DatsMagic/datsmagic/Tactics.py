@@ -426,7 +426,7 @@ def complex_ship_money_tactic(world_data: WorldData, ship: Ship, braking_margin=
 def complex_money_tactic(world_data: WorldData):
     # Сортируем корабли по идентификаторам
     world_data.transports.sort(key=lambda transport: transport.id)
-    braking_margin = 5.0
+    braking_margin = -10.0
     delta_stop_time = 1 / 3
     max_angle = math.pi / 6
     max_money_angle = math.pi / 12
