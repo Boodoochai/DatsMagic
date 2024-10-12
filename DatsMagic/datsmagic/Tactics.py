@@ -309,8 +309,8 @@ def run_to_neariest_money_tangential(world_data: WorldData, ship: Ship, delta_ti
         if bounty:
             closest_bounty = Vec2(bounty.x, bounty.y)
 
-            ayl = 0.0
-            ayr = 100
+            til = 0.0
+            tir = 100
 
             ship_bounty = closest_bounty.diff(ship.position)
             distance = ship_bounty.magnitude()
@@ -320,20 +320,19 @@ def run_to_neariest_money_tangential(world_data: WorldData, ship: Ship, delta_ti
             vx = ship.velocity.dot(ship_bounty)
             vy = ship.velocity.dot(ship_bounty.rotate90())
 
-            for i in range(50):
-                mid = (ayl + ayr) / 2
+            for i in range(100):
+                mid = (til + tir) / 2
 
-                t = vy / mid
-
-                ax = (distance - vx * t) * 2 / (t * t)
+                ax = (distance - vx * mid) * 2 / (mid * mid)
+                ay = 2 * vy / mid
 
                 acceleration = ship_bounty.mul(ax)
-                acceleration.add(ship_bounty.rotate90().mul(-mid))
+                acceleration.add(ship_bounty.rotate90().mul(-ay))
 
                 if acceleration.magnitude() >= world_data.max_accel:
-                    ayr = mid
+                    tir = mid
                 else:
-                    ayl = mid
+                    til = mid
 
                 ship.acceleration = acceleration
 
