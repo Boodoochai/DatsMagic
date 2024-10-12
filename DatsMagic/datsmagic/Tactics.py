@@ -418,7 +418,9 @@ def complex_ship_money_tactic(world_data: WorldData, ship: Ship, braking_margin=
 
     print('HUI')
 
-    if apply_tangential_acceleration(world_data, ship, max_angle):
+    anomaly_to_apply = find_closest_anomaly(ship, world_data)
+
+    if apply_tangential_acceleration(world_data, ship, anomaly_to_apply, max_angle):
         return
     # Если монеток поблизости нет, направляем корабль к ближайшей аномалии
     if apply_anomaly_gravity_for_ship(world_data, ship):
