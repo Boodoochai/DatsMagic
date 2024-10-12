@@ -11,8 +11,8 @@ def find_best_target_for_ships(world_data: WorldData):
         for enemy in world_data.enemies:
             distance = ship.position.distance_to(enemy.position)
 
-            for other_ship in world_data.ships:
-                distance = min(distance, enemy.position.distance_to(other_ship))
+            for other_ship in world_data.transports:
+                distance = min(distance, enemy.position.distance_to(other_ship.position))
 
             # Проверяем, если расстояние до врага не менее 30 метров
             if distance >= 30:
