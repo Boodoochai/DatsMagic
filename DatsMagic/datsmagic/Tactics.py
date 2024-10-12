@@ -405,7 +405,7 @@ def apply_anomaly_effects(world_data: WorldData, ship: Ship):
 
 
 def complex_ship_money_tactic(world_data: WorldData, ship: Ship, braking_margin=10.0, delta_time=1 / 3,
-                              max_angle=math.pi / 6, max_money_angle = math.pi / 6):
+                              max_angle=math.pi / 6, max_money_angle = math.pi / 4):
     if apply_anomaly_effects(world_data, ship):
         return
 
