@@ -506,8 +506,6 @@ def complex_ship_money_tactic(world_data: WorldData, ship: Ship, braking_margin=
     if anomaly_running_away(world_data, ship, braking_margin):
         return
 
-    world_data.max_accel = 10
-
     if run_to_neariest_money_tangential(world_data, ship, delta_time, max_money_angle, min_unstopable_velocity):
         return
 
