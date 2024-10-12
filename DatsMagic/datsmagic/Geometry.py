@@ -123,6 +123,6 @@ def reflect_vector(v1: Vec2, v2: Vec2) -> Vec2:
     angle = math.asin(dot_product) if -1 <= dot_product <= 1 else 0
 
     # Отражаем первый вектор относительно второго на удвоенный угол
-    reflected_vector = v1.rotate_angle(2 * angle)
+    reflected_vector = v1.rotate_angle(3 * angle)
 
     return reflected_vector
