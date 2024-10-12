@@ -44,6 +44,11 @@ class Vec2:
     def magnitude(self):
         return math.sqrt(self.x ** 2 + self.y ** 2)
 
+    def rotate90(self):
+        return Vec2(-self.y, self.x)
+    def rotate_angle(self, angle: float):
+        return self.mul(math.cos(angle)).sum(self.rotate90().mul(math.sin(angle)))
+
     def multiply(self, scalar):
         self.x *= scalar
         self.y *= scalar
