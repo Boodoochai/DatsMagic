@@ -16,7 +16,7 @@ class Engine:
         self.server_handler = server_handler_arg
         self.logger: Logger = logger
         self.world_data = WorldData()
-        #self.visualizer = Visualizer(self.world_data)
+        self.visualizer = Visualizer(self.world_data)
 
     def init_world_data(self):
         self.server_handler.request_outer(self.world_data)
@@ -55,9 +55,9 @@ class Engine:
             f"End handle request. Time spend: {end_time - start_time}ms.")
 
         # Draw map
-        # self.logger.main_timeline.info(f"Start drawing.")
-        # start_time = int(round(time.time() * 1000))
-        # self.visualizer.draw()
-        # end_time = int(round(time.time() * 1000))
-        # self.logger.main_timeline.info(
-        #    f"End drawing. Time spend: {end_time - start_time}ms.")
+        self.logger.main_timeline.info(f"Start drawing.")
+        start_time = int(round(time.time() * 1000))
+        self.visualizer.draw()
+        end_time = int(round(time.time() * 1000))
+        self.logger.main_timeline.info(
+           f"End drawing. Time spend: {end_time - start_time}ms.")

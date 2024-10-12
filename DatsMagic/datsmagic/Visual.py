@@ -1,13 +1,13 @@
 from datsmagic.WorldData import WorldData
 from datsmagic.Vec2 import Vec2
-#import pygame
+import pygame
 
 
 class Visualizer:
     def __init__(self, world_data: WorldData) -> None:
         self.screen_size = Vec2(1300, 1300)
-        #self.screen = pygame.display.set_mode(
-        #    (self.screen_size.x, self.screen_size.y))
+        self.screen = pygame.display.set_mode(
+            (self.screen_size.x, self.screen_size.y))
         self.world_data = world_data
 
     def translate_coordinates(self, coords: Vec2) -> Vec2:
@@ -42,7 +42,8 @@ class Visualizer:
         for i in self.world_data.anomalies:
             p1 = Vec2(i.position.x, i.position.y)
             self.draw_circle(p1, i.effective_radius, color_anomalies_inner)
-
+        
+        for i in self.world_data.anomalies:
             p1 = Vec2(i.position.x, i.position.y)
             self.draw_circle(p1, i.radius, color_anomalies_outer)
 
